@@ -59,7 +59,7 @@ async def family(response:Response, familyid: str = Path(description="Font famil
 
 @lffapp.get("/fontlangs/{familyid}", summary="fontlangs/{familyid}", name="fontlang")
 async def fontlang(response:Response, familyid: str = Path(description="Font family id")):
-    res = reversedat.get(family, None)
+    res = reversedat.get(familyid, None)
     if res is None:
         response.status_code = 404
     return res
